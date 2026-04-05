@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTAAN PLUG IN ECO SOLUTIONS | Kigali, Rwanda</title>
+<meta name="description" content="Accelerating clean energy access across Rwanda and East Africa. Solar, biogas, storage and sustainability solutions rooted in Kigali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --forest:#091410;--deep:#060e0a;--canopy:#0d2118;--mid:#1a3d25;--leaf:#2a5c3a;
+  --sage:#3d7a52;--gold:#c9a84c;--gold-l:#e8c97a;--gold-p:#f5e4b0;
+  --cream:#ede8dc;--warm:#f0ece2;--text:rgba(240,236,226,0.88);--muted:rgba(240,236,226,0.45);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Outfit',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--deep);color:var(--text);font-family:var(--sans);font-weight:300;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--forest)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* CURSOR */
+#cur,#cur-r{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;top:0;left:0}
+#cur{width:8px;height:8px;background:var(--gold);transition:transform .1s,width .3s,height .3s}
+#cur-r{width:36px;height:36px;border:1px solid rgba(201,168,76,.5);transition:transform .25s cubic-bezier(.25,.46,.45,.94)}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.load-logo{font-family:var(--serif);font-size:56px;font-weight:300;color:var(--gold-p);letter-spacing:.1em;opacity:0}
+.load-sub{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--sage);opacity:0}
+.load-bar{width:200px;height:1px;background:rgba(201,168,76,.15);position:relative;overflow:hidden}
+.load-fill{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.load-pct{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-top:8px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:24px 60px;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.solid{background:rgba(6,14,10,.92);backdrop-filter:blur(24px);padding:16px 60px;border-bottom:1px solid rgba(201,168,76,.1)}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-mark{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:17px;color:var(--gold)}
+.nav-name{font-family:var(--serif);font-size:15px;color:var(--cream);letter-spacing:.05em}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:color .3s;font-weight:400}
+.nav-links a:hover{color:var(--gold-l)}
+.nav-right{display:flex;align-items:center;gap:20px}
+#snd-btn{background:transparent;border:1px solid rgba(201,168,76,.35);color:var(--gold);width:38px;height:38px;border-radius:50%;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:14px}
+#snd-btn:hover{background:rgba(201,168,76,.1)}
+.nav-cta{padding:9px 24px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:10px;letter-spacing:.2em;text-transform:uppercase;transition:all .3s}
+.nav-cta:hover{background:var(--gold);color:var(--deep)}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,14,10,.3) 0%,rgba(6,14,10,.1) 40%,rgba(6,14,10,.7) 85%,var(--deep) 100%);z-index:1}
+.hero-grain{position:absolute;inset:0;z-index:2;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-content{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
+.hero-eyebrow{font-size:10px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;opacity:0;transform:translateY(20px)}
+.hero-h1{font-family:var(--serif);font-size:clamp(52px,8vw,104px);font-weight:300;line-height:.95;color:var(--gold-p);letter-spacing:-.01em;margin-bottom:24px;opacity:0;transform:translateY(30px);max-width:900px}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:clamp(14px,1.5vw,18px);color:var(--muted);max-width:560px;line-height:1.7;margin-bottom:48px;opacity:0;transform:translateY(20px);font-weight:300}
+.hero-btns{display:flex;gap:16px;justify-content:center;opacity:0;transform:translateY(20px)}
+.btn-p{padding:15px 40px;background:var(--gold);color:var(--deep);text-decoration:none;font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:500;transition:all .3s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+.btn-p:hover{background:var(--gold-l);transform:translateY(-2px)}
+.btn-s{padding:15px 40px;border:1px solid rgba(201,168,76,.4);color:var(--gold-l);text-decoration:none;font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:300;transition:all .3s}
+.btn-s:hover{border-color:var(--gold);background:rgba(201,168,76,.07)}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0}
+.scroll-txt{font-size:8px;letter-spacing:.4em;color:rgba(201,168,76,.5);text-transform:uppercase}
+.scroll-line{width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:spulse 2s infinite}
+@keyframes spulse{0%,100%{opacity:.3;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+/* SECTION COMMONS */
+section{position:relative}
+.s-label{display:block;font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.s-title{font-family:var(--serif);font-size:clamp(36px,5vw,68px);font-weight:300;color:var(--gold-p);line-height:1.05}
+.s-title em{font-style:italic;color:var(--gold)}
+.s-line{width:48px;height:1px;background:var(--gold);margin:28px 0}
+.s-body{font-size:15px;line-height:1.85;color:var(--muted);font-weight:300;max-width:560px}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.25,.46,.45,.94),transform .9s cubic-bezier(.25,.46,.45,.94)}
+.reveal.on{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-50px);transition:opacity .9s,transform .9s}
+.reveal-l.on{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(50px);transition:opacity .9s,transform .9s}
+.reveal-r.on{opacity:1;transform:none}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.22s}.stagger-3{transition-delay:.34s}.stagger-4{transition-delay:.46s}.stagger-5{transition-delay:.58s}.stagger-6{transition-delay:.7s}
+
+/* STORY */
+#story{padding:160px 0;background:var(--canopy);overflow:hidden}
+.story-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.story-split{display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center}
+.story-visual{position:relative}
+.story-ring{width:100%;padding-top:100%;position:relative}
+.story-ring-inner{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center}
+.story-ring-inner::before{content:'';position:absolute;inset:15%;border-radius:50%;border:1px solid rgba(201,168,76,.1)}
+.story-ring-inner::after{content:'';position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,rgba(42,92,58,.3),transparent);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.95);opacity:.6}50%{transform:scale(1.05);opacity:1}}
+.story-num{position:absolute;font-family:var(--serif);font-size:160px;font-weight:300;color:rgba(201,168,76,.06);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.story-stat-ring{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px}
+.story-stat-ring:nth-child(1){top:5%;left:30%}
+.story-stat-ring:nth-child(2){top:40%;right:-10%}
+.story-stat-ring:nth-child(3){bottom:5%;left:20%}
+.stat-n{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--gold)}
+.stat-u{font-size:9px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
+.story-orbit{position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(201,168,76,.08);animation:orbit 30s linear infinite}
+.pullquote{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:300;font-style:italic;color:var(--cream);line-height:1.4;margin-bottom:32px}
+.pullquote span{color:var(--gold)}
+
+/* MAP */
+#map-section{padding:160px 0;background:var(--deep)}
+.map-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.map-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+#map-canvas{width:100%;border-radius:4px;border:1px solid rgba(201,168,76,.1)}
+.map-steps{display:flex;flex-direction:column;gap:32px}
+.map-step{padding:24px;border-left:2px solid rgba(201,168,76,.15);transition:all .4s;cursor:default}
+.map-step.active,.map-step:hover{border-left-color:var(--gold);background:rgba(201,168,76,.04)}
+.map-step-n{font-size:9px;letter-spacing:.4em;color:var(--gold);margin-bottom:8px}
+.map-step-t{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--cream);margin-bottom:8px}
+.map-step-d{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* SERVICES */
+#services{padding:160px 0;background:var(--canopy)}
+.services-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:80px;background:rgba(201,168,76,.08)}
+.svc-card{background:var(--canopy);padding:52px 40px;position:relative;overflow:hidden;transition:all .4s;cursor:default}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.07),transparent);opacity:0;transition:opacity .4s}
+.svc-card:hover::before{opacity:1}
+.svc-card:hover{background:var(--mid);transform:translateY(-3px);z-index:1}
+.svc-n{font-family:var(--serif);font-size:72px;font-weight:300;color:rgba(201,168,76,.07);position:absolute;top:12px;right:20px;line-height:1;transition:color .4s}
+.svc-card:hover .svc-n{color:rgba(201,168,76,.14)}
+.svc-icon{width:48px;height:48px;border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;margin-bottom:28px;font-size:20px;transition:all .4s}
+.svc-card:hover .svc-icon{border-color:var(--gold);background:rgba(201,168,76,.1)}
+.svc-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--cream);margin-bottom:14px;line-height:1.2}
+.svc-desc{font-size:13px;line-height:1.75;color:var(--muted);margin-bottom:28px}
+.svc-link{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;transition:gap .3s;text-decoration:none}
+.svc-card:hover .svc-link{gap:16px}
+
+/* IMPACT */
+#impact{padding:160px 0;background:var(--deep)}
+.impact-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.counters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(201,168,76,.12);margin:80px 0}
+.counter-cell{padding:48px 36px;text-align:center;border-right:1px solid rgba(201,168,76,.12);transition:background .4s}
+.counter-cell:last-child{border-right:none}
+.counter-cell:hover{background:rgba(201,168,76,.04)}
+.c-num{font-family:var(--serif);font-size:60px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:8px}
+.c-unit{font-size:22px;color:var(--gold-l)}
+.c-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px}
+.chart-box{background:var(--canopy);border:1px solid rgba(201,168,76,.1);padding:36px;border-radius:2px}
+.chart-title{font-family:var(--serif);font-size:18px;color:var(--cream);margin-bottom:6px}
+.chart-sub{font-size:11px;color:var(--muted);margin-bottom:28px;letter-spacing:.05em}
+.bar-group{display:flex;flex-direction:column;gap:14px}
+.bar-row{display:flex;align-items:center;gap:14px}
+.bar-lbl{font-size:11px;color:var(--muted);width:100px;flex-shrink:0;text-align:right}
+.bar-track{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:1px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--leaf),var(--gold));border-radius:1px;width:0;transition:width 1.4s cubic-bezier(.25,.46,.45,.94)}
+.bar-val{font-size:11px;color:var(--gold);width:36px}
+.donut-wrap{display:flex;align-items:center;gap:32px}
+#donut-c{flex-shrink:0}
+.donut-legend{display:flex;flex-direction:column;gap:10px}
+.leg-item{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* SOLUTIONS */
+#solutions{padding:160px 0;background:var(--canopy)}
+.solutions-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px}
+.sol-card{position:relative;overflow:hidden;border:1px solid rgba(201,168,76,.1);padding:48px 36px;transition:all .4s;background:var(--deep)}
+.sol-card:hover{border-color:rgba(201,168,76,.35);transform:translateY(-6px)}
+.sol-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.sol-card:hover::after{opacity:1}
+.sol-icon-big{font-size:48px;margin-bottom:20px;display:block}
+.sol-cat{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sol-title{font-family:var(--serif);font-size:24px;color:var(--cream);margin-bottom:16px;line-height:1.2}
+.sol-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* FUTURE DRAMATIC */
+#future{padding:200px 0;background:var(--deep);overflow:hidden;position:relative}
+.future-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.future-word{font-family:var(--serif);font-size:clamp(100px,18vw,280px);font-weight:300;color:rgba(201,168,76,.025);white-space:nowrap;user-select:none}
+.future-inner{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 60px;text-align:center}
+.future-label{font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:48px;display:block}
+.future-h{font-family:var(--serif);font-size:clamp(40px,6vw,88px);font-weight:300;color:var(--gold-p);line-height:1.05;margin-bottom:40px}
+.future-h em{font-style:italic;color:var(--gold)}
+.future-body{font-size:clamp(15px,1.5vw,18px);line-height:1.8;color:var(--muted);max-width:640px;margin:0 auto 60px}
+.future-stats{display:flex;justify-content:center;gap:80px}
+.fstat{text-align:center}
+.fstat-n{font-family:var(--serif);font-size:48px;color:var(--gold)}
+.fstat-l{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.future-particles{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+/* TRUST */
+#trust{padding:160px 0;background:var(--canopy)}
+.trust-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:80px}
+.trust-item{text-align:center;padding:40px 20px}
+.trust-icon-wrap{width:64px;height:64px;border:1px solid rgba(201,168,76,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:24px;transition:all .4s}
+.trust-item:hover .trust-icon-wrap{border-color:var(--gold);background:rgba(201,168,76,.08)}
+.trust-n{font-size:9px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.trust-t{font-family:var(--serif);font-size:20px;color:var(--cream);margin-bottom:12px}
+.trust-d{font-size:12px;color:var(--muted);line-height:1.7}
+.trust-certs{display:flex;justify-content:center;gap:24px;margin-top:80px;flex-wrap:wrap}
+.cert-pill{padding:10px 24px;border:1px solid rgba(201,168,76,.15);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:all .3s}
+.cert-pill:hover{border-color:rgba(201,168,76,.4);color:var(--gold-l)}
+
+/* YOUTH */
+#youth{padding:160px 0;background:var(--mid);position:relative;overflow:hidden}
+.youth-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.youth-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:100px;align-items:center}
+.youth-visual{position:relative}
+.youth-card-stack{position:relative;height:480px}
+.ycard{position:absolute;padding:32px;border:1px solid rgba(201,168,76,.15);background:rgba(9,20,16,.6);backdrop-filter:blur(10px);transition:all .4s}
+.ycard:nth-child(1){top:0;left:0;right:60px}
+.ycard:nth-child(2){top:80px;left:40px;right:20px;border-color:rgba(201,168,76,.25)}
+.ycard:nth-child(3){top:160px;left:20px;right:-20px}
+.ycard:hover{transform:translateY(-4px) scale(1.01);border-color:rgba(201,168,76,.4);z-index:2}
+.ycard-title{font-family:var(--serif);font-size:17px;color:var(--cream);margin-bottom:8px}
+.ycard-body{font-size:12px;color:var(--muted);line-height:1.6}
+.ycard-tag{display:inline-block;margin-top:12px;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.3);padding:4px 10px}
+.youth-pillars{display:flex;flex-direction:column;gap:28px;margin-top:48px}
+.ypillar{display:flex;align-items:flex-start;gap:20px;padding:20px;border-left:2px solid rgba(201,168,76,.2);transition:all .3s}
+.ypillar:hover{border-left-color:var(--gold);background:rgba(201,168,76,.04);padding-left:28px}
+.ypillar-icon{width:36px;height:36px;border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.ypillar-t{font-family:var(--serif);font-size:17px;color:var(--cream);margin-bottom:4px}
+.ypillar-d{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* CTA */
+#cta{padding:200px 0;background:var(--deep);position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(42,92,58,.15),transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 60px;text-align:center}
+.cta-h{font-family:var(--serif);font-size:clamp(36px,5.5vw,72px);font-weight:300;color:var(--gold-p);line-height:1.1;margin-bottom:24px}
+.cta-h em{font-style:italic;color:var(--gold)}
+.cta-body{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:56px}
+.cta-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:80px}
+.cta-audiences{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.aud-pill{padding:9px 20px;border:1px solid rgba(201,168,76,.15);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);transition:all .3s}
+.aud-pill:hover{border-color:rgba(201,168,76,.5);color:var(--gold-l)}
+
+/* FOOTER */
+footer{background:var(--forest);border-top:1px solid rgba(201,168,76,.12);padding:80px 60px 40px}
+.ft-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:60px;margin-bottom:64px}
+.ft-brand .nav-brand{margin-bottom:20px}
+.ft-mission{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.ft-socials{display:flex;gap:12px}
+.social{width:34px;height:34px;border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-decoration:none;transition:all .3s}
+.social:hover{border-color:var(--gold);color:var(--gold)}
+.ft-col h5{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:400}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-col ul li a{text-decoration:none;color:var(--muted);font-size:13px;transition:color .3s}
+.ft-col ul li a:hover{color:var(--cream)}
+.ft-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.ft-contact-icon{color:var(--gold);font-size:13px;margin-top:2px;flex-shrink:0}
+.ft-contact-text{font-size:13px;color:var(--muted);line-height:1.5}
+.ft-newsletter{margin-top:24px}
+.ft-newsletter p{font-size:11px;color:var(--muted);margin-bottom:10px}
+.nl-row{display:flex;gap:0}
+.nl-input{flex:1;padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);border-right:none;color:var(--cream);font-family:var(--sans);font-size:12px;outline:none}
+.nl-input::placeholder{color:rgba(240,236,226,.25)}
+.nl-input:focus{border-color:rgba(201,168,76,.5)}
+.nl-btn{padding:10px 18px;background:var(--gold);border:none;color:var(--deep);font-size:10px;letter-spacing:.15em;cursor:none;font-family:var(--sans);transition:background .3s;font-weight:500}
+.nl-btn:hover{background:var(--gold-l)}
+.ft-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:1px solid rgba(201,168,76,.08)}
+.ft-copy{font-size:11px;color:rgba(240,236,226,.25);letter-spacing:.05em}
+.ft-legal{display:flex;gap:24px}
+.ft-legal a{font-size:11px;color:rgba(240,236,226,.25);text-decoration:none;transition:color .3s}
+.ft-legal a:hover{color:var(--muted)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:20px 24px}nav.solid{padding:14px 24px}
+  .nav-links,.nl-row{display:none}.nav-right .nav-cta{display:none}
+  .story-split,.map-layout,.youth-layout,.ft-grid{grid-template-columns:1fr;gap:60px}
+  .services-grid,.sol-grid,.trust-grid{grid-template-columns:1fr 1fr}
+  .counters-grid{grid-template-columns:1fr 1fr}
+  .charts-row{grid-template-columns:1fr}
+  .future-stats{gap:40px}
+  .story-inner,.map-inner,.services-inner,.impact-inner,.solutions-inner,.future-inner,.trust-inner,.youth-inner,.cta-inner{padding:0 24px}
+  footer{padding:60px 24px 32px}
+  .ft-grid{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:600px){
+  .services-grid,.sol-grid,.trust-grid,.counters-grid{grid-template-columns:1fr}
+  .hero-btns,.cta-btns{flex-direction:column;align-items:center}
+}
+@keyframes orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="load-logo">ASTAAN</div>
+  <div class="load-sub">Plug In Eco Solutions · Rwanda</div>
+  <div>
+    <div class="load-bar"><div class="load-fill" id="lf"></div></div>
+    <div class="load-pct" id="lpct">0%</div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">
+    <div class="nav-mark">A</div>
+    <span class="nav-name">ASTAAN</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#story">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#youth">Youth</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button id="snd-btn" title="Toggle ambient sound" aria-label="Sound toggle">♪</button>
+    <a href="#cta" class="nav-cta">Partner With Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grad"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Kigali, Rwanda · Est. 2025 · Clean Energy</div>
+    <h1 class="hero-h1">Powering a <em>Cleaner Africa,</em><br>Starting from Rwanda</h1>
+    <p class="hero-sub">From Kigali to East Africa, we build the infrastructure, systems, and human capacity for a sustainable energy future — practical, scalable, and rooted in African potential.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-p">Explore Our Solutions</a>
+      <a href="#cta" class="btn-s">Partner With Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-txt">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-inner">
+    <div class="story-split">
+      <div class="story-visual reveal-l">
+        <div class="story-orbit"></div>
+        <div class="story-ring">
+          <div class="story-ring-inner">
+            <span class="story-num">25</span>
+            <div class="story-stat-ring"><span class="stat-n" data-count="600" data-suffix="M+">0</span><span class="stat-u">Africans without power</span></div>
+            <div class="story-stat-ring"><span class="stat-n" data-count="43" data-suffix="%">0</span><span class="stat-u">Rwanda electrification</span></div>
+            <div class="story-stat-ring"><span class="stat-n" data-count="2030">0</span><span class="stat-u">Sustainability target</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-r stagger-2">
+        <span class="s-label">Why We Exist</span>
+        <h2 class="s-title">Africa's Energy<br><em>Gap Is an Opportunity</em></h2>
+        <div class="s-line"></div>
+        <p class="pullquote">Over <span>600 million people</span> across Africa still lack reliable electricity. Climate change intensifies every year. And yet — the continent holds the world's greatest untapped renewable energy potential.</p>
+        <p class="s-body">ASTAAN was founded in Kigali in 2025 because the urgency is clear, the solutions exist, and Rwanda stands at the intersection of political will, green ambition, and equatorial solar resources. We are here to close the gap — one system, one household, one community at a time.</p>
+        <div class="s-line"></div>
+        <p class="s-body">Our work is grounded in three truths: clean energy is a right, not a privilege. Local expertise builds lasting solutions. And Rwanda is ready to lead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="map-inner">
+    <div style="text-align:center;margin-bottom:80px" class="reveal">
+      <span class="s-label">Geographic Vision</span>
+      <h2 class="s-title">Rwanda Roots,<br><em>Pan-African Ambition</em></h2>
+    </div>
+    <div class="map-layout">
+      <div class="reveal-l">
+        <canvas id="map-canvas" width="500" height="520"></canvas>
+      </div>
+      <div class="map-steps reveal-r stagger-2">
+        <div class="map-step active">
+          <div class="map-step-n">Phase 01 · Now</div>
+          <div class="map-step-t">Kigali as Launchpad</div>
+          <div class="map-step-d">Establishing Rwanda's most trusted clean energy brand. Installing solar, biogas, and storage systems across homes, farms, and commercial properties throughout Kigali and surrounding provinces.</div>
+        </div>
+        <div class="map-step">
+          <div class="map-step-n">Phase 02 · 2026–2027</div>
+          <div class="map-step-t">National Expansion</div>
+          <div class="map-step-d">Scaling across all five provinces of Rwanda. Partnering with government agencies, NGOs, and development finance institutions to power schools, health centres, and agricultural cooperatives.</div>
+        </div>
+        <div class="map-step">
+          <div class="map-step-n">Phase 03 · 2028+</div>
+          <div class="map-step-t">East Africa Regional Scale</div>
+          <div class="map-step-d">Expanding operations into Uganda, Tanzania, Kenya, and Burundi — bringing Rwanda-proven systems and locally-trained talent to power the region's clean energy transition.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div style="text-align:center" class="reveal">
+      <span class="s-label">What We Deliver</span>
+      <h2 class="s-title">Six Pillars of<br><em>Clean Energy Excellence</em></h2>
+      <p style="font-size:15px;color:var(--muted);max-width:520px;margin:24px auto 0;line-height:1.7">Every solution is engineered for East Africa's context — our climate, our communities, our ambitions.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal stagger-1"><span class="svc-n">01</span><div class="svc-icon">☀</div><h3 class="svc-title">Solar PV Installation</h3><p class="svc-desc">Turnkey solar photovoltaic systems for homes, commercial properties, and agricultural operations. From site survey and system design through installation, commissioning, and ongoing maintenance.</p><a href="#cta" class="svc-link">Explore <span>→</span></a></div>
+      <div class="svc-card reveal stagger-2"><span class="svc-n">02</span><div class="svc-icon">🔋</div><h3 class="svc-title">Battery Energy Storage</h3><p class="svc-desc">Lithium and lead-acid battery storage systems paired with solar to deliver reliable 24-hour power. Reduce grid dependence, eliminate blackouts, and optimise energy costs with smart storage.</p><a href="#cta" class="svc-link">Explore <span>→</span></a></div>
+      <div class="svc-card reveal stagger-3"><span class="svc-n">03</span><div class="svc-icon">🌿</div><h3 class="svc-title">Biogas & Clean Cooking</h3><p class="svc-desc">Organic waste-to-energy biogas digesters for farms, households, and institutions. Producing clean cooking fuel, eliminating indoor air pollution, and generating organic bio-slurry fertiliser.</p><a href="#cta" class="svc-link">Explore <span>→</span></a></div>
+      <div class="svc-card reveal stagger-4"><span class="svc-n">04</span><div class="svc-icon">📊</div><h3 class="svc-title">Energy Audits & Efficiency</h3><p class="svc-desc">Comprehensive energy consumption assessments delivering actionable efficiency roadmaps for businesses, institutions, and industrial facilities — reducing bills and environmental footprints.</p><a href="#cta" class="svc-link">Explore <span>→</span></a></div>
+      <div class="svc-card reveal stagger-5"><span class="svc-n">05</span><div class="svc-icon">🌍</div><h3 class="svc-title">Carbon Offset Advisory</h3><p class="svc-desc">Strategic guidance on carbon accounting, offset project development, and credit monetisation. Helping African businesses meet net-zero commitments while creating real sustainability value.</p><a href="#cta" class="svc-link">Explore <span>→</span></a></div>
+      <div class="svc-card reveal stagger-6"><span class="svc-n">06</span><div class="svc-icon">🎓</div><h3 class="svc-title">Youth Green Energy Training</h3><p class="svc-desc">Hands-on capacity-building programs in solar installation, energy system maintenance, and sustainability for Rwanda's next generation of clean energy technicians and entrepreneurs.</p><a href="#cta" class="svc-link">Explore <span>→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT DATA -->
+<section id="impact">
+  <div class="impact-inner">
+    <div style="text-align:center" class="reveal">
+      <span class="s-label">Measurable Progress</span>
+      <h2 class="s-title">Impact That <em>Compounds</em></h2>
+      <p style="font-size:15px;color:var(--muted);max-width:520px;margin:24px auto 0;line-height:1.7">Every installation, every training session, every audit adds to a growing record of transformation across Rwanda and East Africa.</p>
+    </div>
+    <div class="counters-grid">
+      <div class="counter-cell reveal stagger-1"><div class="c-num"><span class="cnt" data-target="500" data-suffix="+">0</span></div><div class="c-label">Households Powered</div></div>
+      <div class="counter-cell reveal stagger-2"><div class="c-num"><span class="cnt" data-target="12000" data-suffix="">0</span><span class="c-unit"> t</span></div><div class="c-label">CO₂ Tonnes Avoided</div></div>
+      <div class="counter-cell reveal stagger-3"><div class="c-num">$<span class="cnt" data-target="2" data-suffix="M+">0</span></div><div class="c-label">Energy Cost Savings</div></div>
+      <div class="counter-cell reveal stagger-4"><div class="c-num"><span class="cnt" data-target="200" data-suffix="+">0</span></div><div class="c-label">Youth Trained</div></div>
+    </div>
+    <div class="charts-row">
+      <div class="chart-box reveal stagger-1">
+        <div class="chart-title">Sector Deployment</div>
+        <div class="chart-sub">Energy systems installed by sector</div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-lbl">Residential</span><div class="bar-track"><div class="bar-fill" data-w="72"></div></div><span class="bar-val">72%</span></div>
+          <div class="bar-row"><span class="bar-lbl">Commercial</span><div class="bar-track"><div class="bar-fill" data-w="48"></div></div><span class="bar-val">48%</span></div>
+          <div class="bar-row"><span class="bar-lbl">Agricultural</span><div class="bar-track"><div class="bar-fill" data-w="35"></div></div><span class="bar-val">35%</span></div>
+          <div class="bar-row"><span class="bar-lbl">Biogas</span><div class="bar-track"><div class="bar-fill" data-w="22"></div></div><span class="bar-val">22%</span></div>
+          <div class="bar-row"><span class="bar-lbl">Training</span><div class="bar-track"><div class="bar-fill" data-w="60"></div></div><span class="bar-val">60%</span></div>
+        </div>
+      </div>
+      <div class="chart-box reveal stagger-2">
+        <div class="chart-title">Energy Mix Impact</div>
+        <div class="chart-sub">Clean energy distribution by type</div>
+        <div class="donut-wrap">
+          <canvas id="donut-c" width="160" height="160"></canvas>
+          <div class="donut-legend">
+            <div class="leg-item"><div class="leg-dot" style="background:#c9a84c"></div>Solar PV — 58%</div>
+            <div class="leg-item"><div class="leg-dot" style="background:#3d7a52"></div>Battery Storage — 22%</div>
+            <div class="leg-item"><div class="leg-dot" style="background:#2a5c3a"></div>Biogas — 12%</div>
+            <div class="leg-item"><div class="leg-dot" style="background:#1a3d25"></div>Efficiency Gains — 8%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS SHOWCASE -->
+<section id="solutions">
+  <div class="solutions-inner">
+    <div style="text-align:center" class="reveal">
+      <span class="s-label">Real-World Applications</span>
+      <h2 class="s-title">Where Our Work<br><em>Comes Alive</em></h2>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card reveal stagger-1"><span class="sol-icon-big">🏠</span><div class="sol-cat">Residential</div><h3 class="sol-title">Homes Powered Day & Night</h3><p class="sol-desc">Solar panels paired with battery storage ensure Rwandan families have clean, affordable electricity around the clock — eliminating grid dependence, reducing bills by up to 80%, and enabling children to study after dark.</p></div>
+      <div class="sol-card reveal stagger-2"><span class="sol-icon-big">🏢</span><div class="sol-cat">Commercial</div><h3 class="sol-title">Business Energy Resilience</h3><p class="sol-desc">Hotels, factories, shops, and offices across Kigali cut operational costs and carbon footprints with commercial-grade solar and storage. Power outages become a thing of the past; productivity and margins improve.</p></div>
+      <div class="sol-card reveal stagger-3"><span class="sol-icon-big">🌾</span><div class="sol-cat">Agricultural</div><h3 class="sol-title">Farms Freed from the Grid</h3><p class="sol-desc">Solar-powered irrigation, cold storage, and processing equipment transform Rwandan agriculture. Farmers increase yields, reduce post-harvest losses, and gain energy independence in off-grid rural areas.</p></div>
+      <div class="sol-card reveal stagger-4"><span class="sol-icon-big">🍳</span><div class="sol-cat">Biogas</div><h3 class="sol-title">Cleaner Kitchens, Healthier Homes</h3><p class="sol-desc">Biogas digesters convert agricultural and organic waste into clean cooking fuel — eliminating charcoal, reducing indoor air pollution that kills 3.8 million people annually, and producing organic fertiliser as a by-product.</p></div>
+      <div class="sol-card reveal stagger-5"><span class="sol-icon-big">🌱</span><div class="sol-cat">Sustainability</div><h3 class="sol-title">Carbon Markets & Climate Finance</h3><p class="sol-desc">We help Rwandan businesses quantify their emissions reductions, access voluntary carbon markets, and attract climate finance — turning sustainability commitments into measurable economic opportunity.</p></div>
+      <div class="sol-card reveal stagger-6"><span class="sol-icon-big">⚡</span><div class="sol-cat">Innovation</div><h3 class="sol-title">Smart Energy Systems</h3><p class="sol-desc">IoT-enabled monitoring, smart inverters, and remote diagnostics ensure our systems perform at peak efficiency year-round. Clients access real-time dashboards showing energy production, savings, and environmental impact.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AFRICA FUTURE DRAMATIC -->
+<section id="future">
+  <div class="future-bg"><div class="future-word">AFRICA</div></div>
+  <canvas id="fp-canvas" class="future-particles"></canvas>
+  <div class="future-inner">
+    <span class="future-label reveal">The Bigger Picture</span>
+    <h2 class="future-h reveal stagger-1">This Is Bigger<br>Than <em>One Company.</em><br>This Is Africa's<br><em>Energy Future.</em></h2>
+    <p class="future-body reveal stagger-2">Africa holds 60% of the world's best solar resources. The continent's energy demand will triple by 2050. The infrastructure gap is vast — but so is the opportunity. Nations that build clean energy infrastructure now will lead the continent's growth for the next century. Rwanda is choosing to be one of them. And ASTAAN is building the systems, the skills, and the trust to make it real.</p>
+    <div class="future-stats reveal stagger-3">
+      <div class="fstat"><div class="fstat-n">60%</div><div class="fstat-l">of world's best solar resources</div></div>
+      <div class="fstat"><div class="fstat-n">3×</div><div class="fstat-l">energy demand growth by 2050</div></div>
+      <div class="fstat"><div class="fstat-n">$200B</div><div class="fstat-l">clean energy investment needed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="trust-inner">
+    <div style="text-align:center" class="reveal">
+      <span class="s-label">Why Trust ASTAAN</span>
+      <h2 class="s-title">Built for the <em>Long Term</em></h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item reveal stagger-1"><div class="trust-icon-wrap">🏛</div><div class="trust-n">01</div><div class="trust-t">Kigali Rooted</div><div class="trust-d">Headquartered in Rwanda's capital, with deep understanding of local regulations, climate conditions, and community needs.</div></div>
+      <div class="trust-item reveal stagger-2"><div class="trust-icon-wrap">⚙</div><div class="trust-n">02</div><div class="trust-t">End-to-End Service</div><div class="trust-d">From consultation and design through installation, training, monitoring, and maintenance — one trusted partner, complete delivery.</div></div>
+      <div class="trust-item reveal stagger-3"><div class="trust-icon-wrap">✓</div><div class="trust-n">03</div><div class="trust-t">Quality Certified</div><div class="trust-d">Only certified, premium-grade components with full manufacturer warranties and our own performance guarantee on every system.</div></div>
+      <div class="trust-item reveal stagger-4"><div class="trust-icon-wrap">🌍</div><div class="trust-n">04</div><div class="trust-t">Pan-African Vision</div><div class="trust-d">We think beyond Rwanda. Every system we install, every technician we train builds toward East Africa's sustainable energy future.</div></div>
+    </div>
+    <div class="trust-certs reveal">
+      <div class="cert-pill">Rwanda Energy Group Partner</div>
+      <div class="cert-pill">Solar PV Certified Installers</div>
+      <div class="cert-pill">SDG 7 Aligned</div>
+      <div class="cert-pill">Carbon Verified Operations</div>
+      <div class="cert-pill">Climate Finance Ready</div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTH -->
+<section id="youth">
+  <div class="youth-inner">
+    <div class="youth-layout">
+      <div class="reveal-l">
+        <span class="s-label">Human Capital</span>
+        <h2 class="s-title">Building Africa's<br><em>Green Generation</em></h2>
+        <div class="s-line"></div>
+        <p class="s-body">Installing clean energy systems is only half the mission. ASTAAN is equally committed to building Rwanda's human capital — training the technicians, engineers, entrepreneurs, and advocates who will sustain the green economy for decades to come.</p>
+        <div class="youth-pillars">
+          <div class="ypillar"><div class="ypillar-icon">🔧</div><div><div class="ypillar-t">Hands-On Technical Training</div><div class="ypillar-d">Practical solar installation, battery maintenance, and biogas system operation for youth aged 18–30 across Rwanda.</div></div></div>
+          <div class="ypillar"><div class="ypillar-icon">💼</div><div><div class="ypillar-t">Green Entrepreneurship</div><div class="ypillar-d">Business skills, market development, and mentorship to turn trained technicians into clean energy micro-entrepreneurs.</div></div></div>
+          <div class="ypillar"><div class="ypillar-icon">📜</div><div><div class="ypillar-t">Recognised Certification</div><div class="ypillar-d">Industry-recognised certificates that open doors to formal employment, development projects, and regional opportunities.</div></div></div>
+        </div>
+      </div>
+      <div class="youth-visual reveal-r stagger-2">
+        <div class="youth-card-stack">
+          <div class="ycard"><div class="ycard-title">Solar Installation Masterclass</div><div class="ycard-body">8-week intensive covering PV fundamentals, system sizing, roof mounting, wiring, inverter configuration, and safety protocols. Delivered in Kigali and regional centres.</div><span class="ycard-tag">Core Program</span></div>
+          <div class="ycard"><div class="ycard-title">Green Jobs Pipeline</div><div class="ycard-body">Partnership with Rwandan employers and East African development projects to place trained graduates directly into paid clean energy roles within 90 days of certification.</div><span class="ycard-tag">Placement Track</span></div>
+          <div class="ycard"><div class="ycard-title">Women in Clean Energy</div><div class="ycard-body">Targeted program ensuring at least 40% female participation in every training cohort, with additional mentorship, financing access, and business support for women-led energy enterprises.</div><span class="ycard-tag">Inclusion Initiative</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <h2 class="cta-h reveal">Let's Build Africa's<br><em>Clean Energy Future</em><br>Together</h2>
+    <p class="cta-body reveal stagger-1">Whether you own a home, run a business, manage a farm, lead an institution, or direct a development fund — there is a role for you in Rwanda's clean energy story. Let's find it together.</p>
+    <div class="cta-btns reveal stagger-2">
+      <a href="mailto:info@astaan.rw" class="btn-p">Get a Free Consultation</a>
+      <a href="mailto:partnerships@astaan.rw" class="btn-s">Explore Partnership</a>
+    </div>
+    <div class="cta-audiences reveal stagger-3">
+      <div class="aud-pill">Homeowners</div>
+      <div class="aud-pill">Businesses</div>
+      <div class="aud-pill">Farms & Cooperatives</div>
+      <div class="aud-pill">Institutions</div>
+      <div class="aud-pill">Development Partners</div>
+      <div class="aud-pill">Climate Investors</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="#" class="nav-brand" style="margin-bottom:20px;display:inline-flex">
+        <div class="nav-mark">A</div>
+        <span class="nav-name">ASTAAN</span>
+      </a>
+      <p class="ft-mission">Accelerating clean energy access, sustainability, and climate resilience across Rwanda and East Africa through practical, scalable, and intelligent energy solutions.</p>
+      <div class="ft-socials">
+        <a href="#" class="social">in</a>
+        <a href="#" class="social">𝕏</a>
+        <a href="#" class="social">◎</a>
+        <a href="#" class="social">f</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Solar PV Installation</a></li>
+        <li><a href="#services">Battery Storage</a></li>
+        <li><a href="#services">Biogas & Clean Cooking</a></li>
+        <li><a href="#services">Energy Audits</a></li>
+        <li><a href="#services">Carbon Advisory</a></li>
+        <li><a href="#services">Youth Training</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#impact">Impact Data</a></li>
+        <li><a href="#youth">Youth Program</a></li>
+        <li><a href="#trust">About Us</a></li>
+        <li><a href="#cta">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Contact</h5>
+      <div class="ft-contact-item"><span class="ft-contact-icon">◉</span><span class="ft-contact-text">Kigali, Rwanda<br>East Africa</span></div>
+      <div class="ft-contact-item"><span class="ft-contact-icon">✉</span><span class="ft-contact-text">info@astaan.rw<br>partnerships@astaan.rw</span></div>
+      <div class="ft-contact-item"><span class="ft-contact-icon">☎</span><span class="ft-contact-text">+250 700 000 000</span></div>
+      <div class="ft-newsletter">
+        <p>Subscribe for clean energy updates</p>
+        <div class="nl-row">
+          <input class="nl-input" type="email" placeholder="Your email">
+          <button class="nl-btn">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span class="ft-copy">© 2025 ASTAAN PLUG IN ECO SOLUTIONS · Kigali, Rwanda · All Rights Reserved</span>
+    <div class="ft-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ═══ LOADER ═══
+(function(){
+  const el=document.getElementById('loader');
+  const fill=document.getElementById('lf');
+  const pct=document.getElementById('lpct');
+  const logo=document.querySelector('.load-logo');
+  const sub=document.querySelector('.load-sub');
+  let p=0;
+  gsap.to(logo,{opacity:1,y:0,duration:1,ease:'power2.out'});
+  gsap.to(sub,{opacity:1,duration:1,delay:.4,ease:'power2.out'});
+  const iv=setInterval(()=>{
+    p=Math.min(p+Math.random()*8+2,100);
+    fill.style.transform=`scaleX(${p/100})`;
+    pct.textContent=Math.floor(p)+'%';
+    if(p>=100){
+      clearInterval(iv);
+      setTimeout(()=>{
+        gsap.to(el,{opacity:0,duration:.8,onComplete:()=>{el.style.display='none';startHeroAnims();}});
+      },400);
+    }
+  },60);
+})();
+
+// ═══ CURSOR ═══
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.transform=`translate(${mx-4}px,${my-4}px)`;
+});
+(function animR(){rx+=(mx-rx-18)*.12;ry+=(my-ry-18)*.12;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(animR)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform+=' scale(2)';ring.style.width='56px';ring.style.height='56px';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';});
+});
+
+// ═══ NAVBAR ═══
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('solid',scrollY>80);});
+
+// ═══ THREE.JS HERO ═══
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor(0x060e0a,1);
+  renderer.shadowMap.enabled=true;
+
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x0d2118,.035);
+
+  const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
+  camera.position.set(0,4,12);
+  camera.lookAt(0,0,0);
+
+  function resize(){renderer.setSize(canvas.offsetWidth,canvas.offsetHeight);camera.aspect=canvas.offsetWidth/canvas.offsetHeight;camera.updateProjectionMatrix();}
+  resize();window.addEventListener('resize',resize);
+
+  // TERRAIN - Rwanda rolling hills
+  const tGeo=new THREE.PlaneGeometry(40,40,80,80);
+  tGeo.rotateX(-Math.PI/2);
+  const tPos=tGeo.attributes.position;
+  for(let i=0;i<tPos.count;i++){
+    const x=tPos.getX(i),z=tPos.getZ(i);
+    const y=Math.sin(x*.3)*.8+Math.cos(z*.25)*.9+Math.sin(x*.15+z*.2)*1.1+Math.cos(x*.4+z*.1)*.4;
+    tPos.setY(i,y-1.5);
+  }
+  tGeo.computeVertexNormals();
+  const tMat=new THREE.MeshLambertMaterial({color:0x1a3d25,wireframe:false});
+  const terrain=new THREE.Mesh(tGeo,tMat);
+  scene.add(terrain);
+
+  // Wireframe overlay
+  const wMat=new THREE.MeshBasicMaterial({color:0x2a5c3a,wireframe:true,opacity:.12,transparent:true});
+  scene.add(new THREE.Mesh(tGeo,wMat));
+
+  // Lighting - sunrise feel
+  const sun=new THREE.DirectionalLight(0xe8c97a,.9);
+  sun.position.set(8,10,-5);scene.add(sun);
+  const fill=new THREE.HemisphereLight(0x1a3d25,0x0d1f14,.6);scene.add(fill);
+  const ambient=new THREE.AmbientLight(0x091410,.4);scene.add(ambient);
+
+  // Particle fireflies / energy points
+  const pCount=1800;const pPos=new Float32Array(pCount*3);const pCol=new Float32Array(pCount*3);
+  for(let i=0;i<pCount;i++){
+    pPos[i*3]=(Math.random()-.5)*30;pPos[i*3+1]=Math.random()*8-1;pPos[i*3+2]=(Math.random()-.5)*30;
+    const gc=new THREE.Color(Math.random()<.3?0xc9a84c:0x3d7a52);
+    pCol[i*3]=gc.r;pCol[i*3+1]=gc.g;pCol[i*3+2]=gc.b;
+  }
+  const pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+  pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+  const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.04,vertexColors:true,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));
+  scene.add(particles);
+
+  // Energy lines
+  for(let l=0;l<8;l++){
+    const pts=[];for(let p=0;p<6;p++)pts.push(new THREE.Vector3((Math.random()-.5)*20,(Math.random()-.5)*3+1,(Math.random()-.5)*20));
+    const lGeo=new THREE.BufferGeometry().setFromPoints(new THREE.CatmullRomCurve3(pts).getPoints(50));
+    scene.add(new THREE.Line(lGeo,new THREE.LineBasicMaterial({color:l%2===0?0xc9a84c:0x3d7a52,opacity:.25,transparent:true})));
+  }
+
+  // Sun sphere on horizon
+  const sunSphere=new THREE.Mesh(new THREE.SphereGeometry(.8,16,16),new THREE.MeshBasicMaterial({color:0xe8c97a}));
+  sunSphere.position.set(6,2,-15);scene.add(sunSphere);
+  const sunGlow=new THREE.Mesh(new THREE.SphereGeometry(2.5,16,16),new THREE.MeshBasicMaterial({color:0xe8c97a,transparent:true,opacity:.08}));
+  sunSphere.add(sunGlow);
+
+  let mX=0,mY=0;
+  document.addEventListener('mousemove',e=>{mX=(e.clientX/innerWidth-.5)*2;mY=(e.clientY/innerHeight-.5)*2;});
+
+  let t=0;
+  function animate(){
+    requestAnimationFrame(animate);t+=.004;
+    camera.position.x+=(mX*.8-camera.position.x)*.015;
+    camera.position.y+=(4-mY*.6-camera.position.y)*.015;
+    camera.lookAt(0,0,0);
+    particles.rotation.y=t*.03;
+    terrain.position.y=Math.sin(t*.2)*.06;
+    renderer.render(scene,camera);
+  }
+  animate();
+})();
+
+function startHeroAnims(){
+  const els=['.hero-eyebrow','.hero-h1','.hero-sub','.hero-btns','.hero-scroll'];
+  els.forEach((s,i)=>{
+    const el=document.querySelector(s);
+    if(el)gsap.to(el,{opacity:1,y:0,duration:1.2,delay:i*.2,ease:'power3.out'});
+  });
+}
+
+// ═══ SCROLL REVEALS ═══
+const revEls=document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*40);obs.unobserve(e.target);}
+  });
+},{threshold:.1});
+revEls.forEach(el=>obs.observe(el));
+
+// ═══ ANIMATED COUNTERS (hero/story stats) ═══
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const ob=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting){
+      const target=+el.dataset.count,suffix=el.dataset.suffix||'';
+      let cur=0;const step=target/60;
+      const iv=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=Math.floor(cur).toLocaleString()+suffix;if(cur>=target)clearInterval(iv);},25);
+      ob.disconnect();
+    }
+  },{threshold:.5});
+  ob.observe(el);
+});
+
+// ═══ COUNT-UP COUNTERS (impact section) ═══
+document.querySelectorAll('.cnt').forEach(el=>{
+  const ob=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting){
+      const target=+el.dataset.target,suffix=el.dataset.suffix||'';
+      let cur=0;const dur=1800,step=target/((dur/16));
+      const iv=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=target>=1000?Math.floor(cur).toLocaleString():Math.floor(cur);if(cur>=target){el.textContent=(target>=1000?target.toLocaleString():target)+suffix;clearInterval(iv);}},16);
+      ob.disconnect();
+    }
+  },{threshold:.5});
+  ob.observe(el);
+});
+
+// ═══ BAR CHART ANIMATION ═══
+(function(){
+  const bars=document.querySelectorAll('.bar-fill');
+  const ob=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        bars.forEach(b=>{b.style.width=b.dataset.w+'%';});
+        ob.disconnect();
+      }
+    });
+  },{threshold:.3});
+  const chartBox=document.querySelector('.bar-group');
+  if(chartBox)ob.observe(chartBox);
+})();
+
+// ═══ DONUT CHART ═══
+(function(){
+  const c=document.getElementById('donut-c');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const data=[58,22,12,8];
+  const cols=['#c9a84c','#3d7a52','#2a5c3a','#1a3d25'];
+  const cx=80,cy=80,r=65,ri=42;
+  let drawn=false;
+  const ob=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting&&!drawn){drawn=true;
+      let start=-Math.PI/2,total=data.reduce((a,b)=>a+b,0);
+      data.forEach((v,i)=>{
+        const angle=(v/total)*Math.PI*2;
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,start+angle);ctx.closePath();
+        ctx.fillStyle=cols[i];ctx.fill();
+        start+=angle;
+      });
+      ctx.beginPath();ctx.arc(cx,cy,ri,0,Math.PI*2);ctx.fillStyle='#091410';ctx.fill();
+      ctx.font='500 20px Cormorant Garamond';ctx.fillStyle='#c9a84c';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('Clean',cx,cy-8);ctx.fillText('Energy',cx,cy+10);
+    }
+  },{threshold:.4});
+  ob.observe(c);
+})();
+
+// ═══ EAST AFRICA MAP ═══
+(function(){
+  const c=document.getElementById('map-canvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const W=500,H=520;
+
+  // Simplified East Africa country outlines as bezier paths
+  const countries=[
+    {name:'Kenya',path:[[180,60],[260,55],[290,120],[270,180],[230,220],[160,200],[140,140]],color:'#1a3d25',glow:false},
+    {name:'Uganda',path:[[110,60],[180,60],[180,140],[130,160],[95,130],[90,80]],color:'#1a3d25',glow:false},
+    {name:'Tanzania',path:[[140,220],[270,210],[290,290],[260,360],[200,390],[130,350],[110,280],[130,240]],color:'#1a3d25',glow:false},
+    {name:'Rwanda',path:[[130,155],[160,148],[168,162],[155,180],[128,178],[118,165]],color:'#2a5c3a',glow:true,highlight:true},
+    {name:'Burundi',path:[[118,180],[155,180],[150,205],[125,208],[112,195]],color:'#1a3d25',glow:false},
+    {name:'Ethiopia',path:[[200,10],[310,8],[340,50],[310,90],[260,55],[200,60],[180,30]],color:'#142b1c',glow:false},
+    {name:'DRC',path:[[40,80],[95,80],[110,140],[100,280],[40,300],[10,200],[30,120]],color:'#0f2218',glow:false},
+    {name:'Mozambique',path:[[180,390],[260,370],[280,430],[260,500],[200,510],[160,460],[150,410]],color:'#0f2218',glow:false},
+  ];
+
+  function drawCountry(pts,fillColor,glowing){
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+    ctx.closePath();
+    ctx.fillStyle=fillColor;
+    ctx.fill();
+    ctx.strokeStyle=glowing?'rgba(201,168,76,.6)':'rgba(201,168,76,.15)';
+    ctx.lineWidth=glowing?1.5:.5;
+    ctx.stroke();
+  }
+
+  let phase=0,glowAnim=0;
+  function render(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='rgba(6,14,10,0)';ctx.fillRect(0,0,W,H);
+
+    // Ocean/background
+    ctx.fillStyle='rgba(9,20,16,.3)';ctx.fillRect(0,0,W,H);
+
+    glowAnim+=.04;
+    countries.forEach(c=>{
+      let col=c.color;
+      if(c.highlight){
+        const pulse=.5+Math.sin(glowAnim)*.3;
+        col=`rgba(42,92,58,${pulse})`;
+        // Glow
+        ctx.shadowColor='rgba(201,168,76,.5)';
+        ctx.shadowBlur=12+Math.sin(glowAnim)*6;
+      }else{ctx.shadowBlur=0;}
+      drawCountry(c.path,col,c.glow);
+      ctx.shadowBlur=0;
+      if(c.highlight){
+        ctx.fillStyle='rgba(201,168,76,.9)';
+        ctx.font='bold 10px Outfit';ctx.textAlign='center';
+        const cx=c.path.reduce((a,p)=>a+p[0],0)/c.path.length;
+        const cy=c.path.reduce((a,p)=>a+p[1],0)/c.path.length;
+        ctx.fillText('KIGALI ★',cx,cy);
+      }
+    });
+
+    // Energy expansion lines
+    const rCx=142,rCy=165;
+    ['Kenya','Uganda','Tanzania','Ethiopia'].forEach((n,i)=>{
+      const tgt=countries.find(c=>c.name===n);
+      if(!tgt)return;
+      const tx=tgt.path.reduce((a,p)=>a+p[0],0)/tgt.path.length;
+      const ty=tgt.path.reduce((a,p)=>a+p[1],0)/tgt.path.length;
+      const prog=Math.min(1,(Math.sin(glowAnim*.5+i)*.5+.7));
+      ctx.beginPath();ctx.moveTo(rCx,rCy);
+      ctx.lineTo(rCx+(tx-rCx)*prog,rCy+(ty-rCy)*prog);
+      ctx.strokeStyle=`rgba(201,168,76,${.1+prog*.15})`;ctx.lineWidth=.8;ctx.setLineDash([3,4]);ctx.stroke();ctx.setLineDash([]);
+    });
+
+    // Label larger countries
+    ctx.fillStyle='rgba(240,236,226,.35)';ctx.font='9px Outfit';ctx.textAlign='center';
+    [{n:'Kenya',p:[230,130]},{n:'Uganda',p:[140,110]},{n:'Tanzania',p:[200,300]},{n:'Ethiopia',p:[260,45]}].forEach(l=>{
+      ctx.fillText(l.n,l.p[0],l.p[1]);
+    });
+
+    requestAnimationFrame(render);
+  }
+  render();
+
+  // Map step interactivity
+  document.querySelectorAll('.map-step').forEach((step,i)=>{
+    step.addEventListener('mouseenter',()=>{
+      document.querySelectorAll('.map-step').forEach(s=>s.classList.remove('active'));
+      step.classList.add('active');
+    });
+  });
+})();
+
+// ═══ FUTURE SECTION PARTICLES ═══
+(function(){
+  const c=document.getElementById('fp-canvas');
+  if(!c)return;
+  c.width=c.offsetWidth||1200;c.height=c.offsetHeight||600;
+  const ctx=c.getContext('2d');
+  const pts=Array.from({length:80},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.3,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,a:Math.random()}));
+  function animFP(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.a+=.015;
+      if(p.x<0)p.x=c.width;if(p.x>c.width)p.x=0;if(p.y<0)p.y=c.height;if(p.y>c.height)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,168,76,${.15+Math.sin(p.a)*.12})`;ctx.fill();
+    });
+    requestAnimationFrame(animFP);
+  }
+  animFP();
+  window.addEventListener('resize',()=>{c.width=c.offsetWidth;c.height=c.offsetHeight;});
+})();
+
+// ═══ AMBIENT SOUND (Web Audio API) ═══
+(function(){
+  let ctx,playing=false,gainNode,nodes=[];
+  const btn=document.getElementById('snd-btn');
+  if(!btn)return;
+
+  function initAudio(){
+    ctx=new(window.AudioContext||window.webkitAudioContext)();
+    gainNode=ctx.createGain();gainNode.gain.value=0;gainNode.connect(ctx.destination);
+
+    // Wind: filtered noise
+    const buf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);
+    const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1);
+    const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+    const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=400;
+    src.connect(filter);filter.connect(gainNode);src.start();nodes.push(src);
+
+    // Soft hum: sine oscillator
+    const osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=55;
+    const oGain=ctx.createGain();oGain.gain.value=.04;
+    osc.connect(oGain);oGain.connect(gainNode);osc.start();nodes.push(osc);
+
+    // Bird-like: higher oscillator
+    const bird=ctx.createOscillator();bird.type='sine';bird.frequency.value=440;
+    const bGain=ctx.createGain();bGain.gain.value=0;
+    bird.connect(bGain);bGain.connect(gainNode);bird.start();nodes.push(bird);
+    // Occasional chirp
+    setInterval(()=>{
+      if(!playing)return;
+      bGain.gain.setTargetAtTime(.02,ctx.currentTime,.05);
+      bGain.gain.setTargetAtTime(0,ctx.currentTime+.3,.1);
+      bird.frequency.setTargetAtTime(440+Math.random()*200,ctx.currentTime,.05);
+    },3000+Math.random()*4000);
+  }
+
+  btn.addEventListener('click',()=>{
+    if(!ctx)initAudio();
+    if(!playing){
+      gainNode.gain.setTargetAtTime(.18,ctx.currentTime,.5);
+      btn.innerHTML='♫';btn.style.borderColor='rgba(201,168,76,.7)';btn.style.background='rgba(201,168,76,.12)';
+    }else{
+      gainNode.gain.setTargetAtTime(0,ctx.currentTime,.5);
+      btn.innerHTML='♪';btn.style.borderColor='rgba(201,168,76,.35)';btn.style.background='transparent';
+    }
+    playing=!playing;
+  });
+})();
+
+// ═══ GSAP PARALLAX ═══
+gsap.to('.hero-content',{yPercent:30,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+</script>
+</body>
+</html>
